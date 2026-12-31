@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CarTerminal
+Comment=Custom GTK4 and VTE terminal emulator
+Exec=carterminal
+Icon=carterminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupNotify=true
