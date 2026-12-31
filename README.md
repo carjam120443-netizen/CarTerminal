@@ -12,6 +12,7 @@ CarTerminal is a custom GTK4 terminal emulator powered by the VTE 3.91 GTK4 widg
 - Keyboard shortcuts
 - Custom dark color palette
 - Debian package build script
+- GitHub Actions builds and publishes Debian packages
 
 ## Requirements
 
@@ -36,7 +37,7 @@ From the repository root:
 python3 -m carterminal
 ```
 
-## Build a Debian package
+## Build a Debian package locally
 
 ```bash
 chmod +x packaging/build-deb.sh
@@ -49,6 +50,25 @@ Launch from the applications menu or run:
 ```bash
 carterminal
 ```
+
+## Automated GitHub Actions builds
+
+The `.github/workflows/build-deb.yml` workflow automatically builds the `.deb` package when code is pushed to `main`, when a pull request targets `main`, or when manually started from the Actions tab.
+
+- Every successful build uploads the Debian package as a workflow artifact.
+- Artifacts are retained for 30 days.
+- Pushing a version tag beginning with `v` also creates a GitHub Release and attaches the built `.deb` file.
+
+To publish the current version as a release, push its tag:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The package version in `packaging/build-deb.sh` must match the release tag. For example, `v0.1.0` corresponds to `carterminal_0.1.0_all.deb`.
+
+To download a build without making a release, open the repository's **Actions** tab, select a successful **Build Debian package** run, and download its artifact.
 
 ## Keyboard shortcuts
 
